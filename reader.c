@@ -134,7 +134,7 @@ static void show_text(void)
     uint32_t n = s_size - s_pos < CHUNK ? s_size - s_pos : CHUNK;
     int32_t got = mc_fs_read(MC_FS_BOOKS, s_book, s_pos, s_text, n);
     if (got < 0) {
-        mc_ui_set_text(s_page, "Das Buch lässt sich nicht lesen.");
+        mc_ui_set_text(s_page, mc_tr("unreadable"));
         s_shown = 0;
         return;
     }
@@ -145,11 +145,11 @@ static void show_text(void)
     mc_ui_get_value(s_page, &shown);
     s_shown = shown > 0 ? (uint32_t)shown : len; /* a huge word: show it anyway */
 
-    char status[96] = "\xE2\x86\x90 B\xC3\xBC" "cher \xC2\xB7 "; /* "← Bücher · " */
+    char status[96];
     char num[12];
     uint32_t end = s_pos + s_shown;
-    mc_strlcat(status, mc_itoa(s_size ? (int32_t)((uint64_t)end * 100 / s_size) : 100, num), sizeof(status));
-    mc_strlcat(status, " %", sizeof(status));
+    mc_text_fmt(status, sizeof(status), mc_tr("status"),
+                mc_itoa(s_size ? (int32_t)((uint64_t)end * 100 / s_size) : 100, num));
     mc_ui_set_text(s_status, status);
     save_pos();
 }
@@ -225,7 +225,7 @@ static void show_books(void)
     save_pos();
     s_reading = false;
     clear();
-    add(MC_UI_HEADING, "B\xC3\xBC" "cher");
+    add(MC_UI_HEADING, mc_tr("books"));
     mc_ui_id_t list = add(MC_UI_LIST, 0);
     char name[MC_FS_NAME_MAX];
     for (uint32_t i = 0; s_n_items < MAX_BOOKS; i++) {
@@ -242,10 +242,9 @@ static void show_books(void)
         s_n_items++;
     }
     if (s_n_items == 0) {
-        add(MC_UI_TEXT, "Noch keine B\xC3\xBC" "cher. Lege Textdateien (.txt, UTF-8) in den Ordner "
-                        "\xE2\x80\x9E" "books\xE2\x80\x9C auf der SD-Karte.");
+        add(MC_UI_TEXT, mc_tr("nobooks"));
     }
-    s_large_switch = add(MC_UI_SWITCH, "Gro\xC3\x9F" "e Schrift");
+    s_large_switch = add(MC_UI_SWITCH, mc_tr("large"));
     mc_ui_set_value(s_large_switch, s_large);
 }
 

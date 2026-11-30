@@ -5,18 +5,20 @@ Liest Textdateien (`.txt`) aus dem Ordner `/books` der SD-Karte, Seite für Seit
 | | |
 | --- | --- |
 | ID | `org.mosscode.reader` |
-| Version | 1.1.0 (aus `app.json`; Tags `vX.Y.Z`) |
-| Gate-ABI | ab 0.4 |
+| Version | 1.2.0 (aus `app.json`; Tags `vX.Y.Z`) |
+| Gate-ABI | ab 0.14 |
 | Rechte | `SD` |
 
 Zeigt: Dateien (`mc_fs_*`, Recht `SD`) und das Seiten-Widget `MC_UI_PAGE` (Gate-ABI 0.4).
+
+Sprachen: Deutsch und Englisch (Texte in `assets/strings.txt`, Name und Beschreibung in `app.json` unter `i18n`); die App folgt der Systemsprache.
 
 ## Bauen
 
 Braucht das [Mosscode-SDK](https://github.com/mosscode-os/sdk) (clang mit dem Ziel `wasm32`, `wasm-ld`) und das Werkzeug `spore` aus dem OS-Repo. Liegen `sdk/` und `mosscode/` neben diesem Repo oder eine Ebene höher (Arbeitsordner mit `apps/<app>`), genügt:
 
 ```sh
-./build.sh            # -> build/org.mosscode.reader-1.1.0.spore
+./build.sh            # -> build/org.mosscode.reader-1.2.0.spore
 ```
 
 Sonst das SDK mit `MOSSCODE_SDK=/pfad/zum/sdk` angeben. In den Store kommt die App über den Katalog [mosscode-os/spores](https://github.com/mosscode-os/spores) (`apps/org.mosscode.reader/spore.json`), der sie aus einem festen Commit dieses Repos baut und signiert.
