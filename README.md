@@ -1,5 +1,7 @@
 # Leser
 
+> **Abgelöst:** Ab Mosscode 0.31.0 ist der Leser fest eingebaut (`os.mosscode.reader`, EPUB und Text, siehe [mosscode](https://github.com/mosscode-os/mosscode) `apps/app_reader`). Diese Store-App ist nicht mehr im Katalog und wird nicht weiterentwickelt; sie bleibt als Beispiel für das Seiten-Widget `MC_UI_PAGE`.
+
 Liest Textdateien (`.txt`) aus dem Ordner `/books` der SD-Karte, Seite für Seite. Ein Tipp auf die rechten zwei Drittel blättert vor, aufs linke Drittel zurück. Die Stelle in jedem Buch bleibt gespeichert, das zuletzt gelesene Buch öffnet wieder. Große Schrift (Standard) oder normale Schrift wählt man auf der Bücherliste.
 
 | | |
