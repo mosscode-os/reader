@@ -1,32 +1,44 @@
-# Leser
+# Reader
 
-> **Abgelöst:** Ab Mosscode 0.31.0 ist der Leser fest eingebaut (`os.mosscode.reader`, EPUB und Text, siehe [mosscode](https://github.com/mosscode-os/mosscode) `apps/app_reader`). Diese Store-App ist nicht mehr im Katalog und wird nicht weiterentwickelt; sie bleibt als Beispiel für das Seiten-Widget `MC_UI_PAGE`.
+**English** · [Deutsch](README.de.md)
 
-Liest Textdateien (`.txt`) aus dem Ordner `/books` der SD-Karte, Seite für Seite. Ein Tipp auf die rechten zwei Drittel blättert vor, aufs linke Drittel zurück. Die Stelle in jedem Buch bleibt gespeichert, das zuletzt gelesene Buch öffnet wieder. Große Schrift (Standard) oder normale Schrift wählt man auf der Bücherliste.
+> [!WARNING]
+> **Never tested on real hardware.** Mosscode has so far only run in the desktop simulator and in host tests. The drivers for the M5Stack PaperMono (e-paper, touch, LoRa, NFC, power) have not run on a real device yet; hardware bring-up starts in mid-December 2026. Flashing may fail or leave the device in a state that needs recovery. Use at your own risk.
+
+> **Superseded:** Since Mosscode 0.31.0 the reader is built in (`os.mosscode.reader`, EPUB and text, see [mosscode](https://github.com/mosscode-os/mosscode) `apps/app_reader`). This store app is no longer in the catalog and is not developed further; it remains as an example for the page widget `MC_UI_PAGE`.
+
+Reads text files (`.txt`) from the `/books` folder on the SD card, page by page. A tap on the right two thirds turns the page forward, a tap on the left third turns back. The position in each book is saved, and the book you read last opens again. Large type (default) or normal type is chosen on the book list.
+
+|  |  |  |  |
+| --- | --- | --- | --- |
+| <img src="docs/images/12-leser-im-store.png" width="200" alt="Reader in the store"> | <img src="docs/images/13-leser-buecher.png" width="200" alt="Book list"> | <img src="docs/images/14-leser-seite-1.png" width="200" alt="Reading, page 1"> | <img src="docs/images/15-leser-seite-2.png" width="200" alt="Reading, page 2"> |
+| In the store | Book list | Page 1 | Page 2 |
+
+Screenshots from the simulator, German UI, still showing the older Mosscode interface (before November 2026).
 
 | | |
 | --- | --- |
 | ID | `org.mosscode.reader` |
-| Version | 1.2.0 (aus `app.json`; Tags `vX.Y.Z`) |
-| Gate-ABI | ab 0.14 |
-| Rechte | `SD` |
+| Version | 1.2.0 (from `app.json`; tags `vX.Y.Z`) |
+| Gate ABI | from 0.14 |
+| Permissions | `SD` |
 
-Zeigt: Dateien (`mc_fs_*`, Recht `SD`) und das Seiten-Widget `MC_UI_PAGE` (Gate-ABI 0.4).
+Shows: files (`mc_fs_*`, permission `SD`) and the page widget `MC_UI_PAGE` (Gate ABI 0.4).
 
-Sprachen: Deutsch und Englisch (Texte in `assets/strings.txt`, Name und Beschreibung in `app.json` unter `i18n`); die App folgt der Systemsprache.
+Languages: German and English (texts in `assets/strings.txt`, name and description in `app.json` under `i18n`); the app follows the system language.
 
-## Bauen
+## Building
 
-Braucht das [Mosscode-SDK](https://github.com/mosscode-os/sdk) (clang mit dem Ziel `wasm32`, `wasm-ld`) und das Werkzeug `spore` aus dem OS-Repo. Liegen `sdk/` und `mosscode/` neben diesem Repo oder eine Ebene höher (Arbeitsordner mit `apps/<app>`), genügt:
+Needs the [Mosscode SDK](https://github.com/mosscode-os/sdk) (clang targeting `wasm32`, `wasm-ld`) and the `spore` tool from the OS repo. If `sdk/` and `mosscode/` sit next to this repo or one level up (a working folder with `apps/<app>`), this is enough:
 
 ```sh
 ./build.sh            # -> build/org.mosscode.reader-1.2.0.spore
 ```
 
-Sonst das SDK mit `MOSSCODE_SDK=/pfad/zum/sdk` angeben. In den Store kommt die App über den Katalog [mosscode-os/spores](https://github.com/mosscode-os/spores) (`apps/org.mosscode.reader/spore.json`), der sie aus einem festen Commit dieses Repos baut und signiert.
+Otherwise point to the SDK with `MOSSCODE_SDK=/path/to/sdk`. The app reaches the store through the catalog [mosscode-os/spores](https://github.com/mosscode-os/spores) (`apps/org.mosscode.reader/spore.json`), which builds it from a pinned commit of this repo and signs it.
 
-Zum Ausprobieren im Simulator: App entpackt nach `sd/apps/org.mosscode.reader/` legen (`app.json`, `app.wasm`) und in den Einstellungen den Entwicklermodus einschalten, siehe SDK-README.
+To try it in the simulator: put the unpacked app into `sd/apps/org.mosscode.reader/` (`app.json`, `app.wasm`) and switch on developer mode in the settings, see the SDK README.
 
-## Lizenz
+## License
 
-MIT, siehe [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
